@@ -10,6 +10,7 @@ window.CONFIG = {
   homework: {
     title: "Homework",
     due: "Your teacher will post the homework here.",
+    // 分數寫成 {分子|分母}，例如 {1|2}
     // 每一題一行，用引號包起來，後面加逗號
     tasks: [
     ],
