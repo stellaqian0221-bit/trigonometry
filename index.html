@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trigonometry at the harbour</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06303f);--foam:light-dark(#d9f3ea,#0a3f50);--ink:light-dark(#06303f,#eefaf6);--sub:light-dark(#3c5d68,#b5d3d8);--line:light-dark(#b7d4d3,#2b6474);--red:light-dark(#d42a20,#ff8579);--blue:light-dark(#00769f,#74d4f5);--sea:light-dark(#075a75,#04222e);--card:light-dark(#ffffff,#0a3f50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:56px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Noto Sans TC",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4.2vw,48px)}h3{font-size:23px}p{margin:0;max-width:62ch}
+.slide{min-height:calc(100svh - 56px);padding:clamp(28px,4vw,56px) max(5vw,16px) 84px;display:grid;align-content:center}
+.slide>div{width:100%;max-width:1200px;margin:auto}.two{display:grid;gap:clamp(20px,4vw,56px);align-items:center}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.col{display:grid;gap:16px}.foam{background:var(--foam)}.zh{color:var(--sub);font-size:16px}body.nozh .zh{display:none}
+button,input{font:inherit;color:inherit}button{min-height:44px;padding:0 18px;border:2px solid currentColor;border-radius:8px;background:none;font-weight:600;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.f{font:600 clamp(19px,2.2vw,25px)/1.5 "Barlow Semi Condensed",sans-serif}
+.red{color:var(--red)}.blue{color:var(--blue)}label.sl{display:grid;gap:2px;font-weight:600}input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);cursor:grab}
+.fig{display:block;width:100%;height:auto;touch-action:pan-y}.fig text,#sea text{font:600 17px Barlow,sans-serif;fill:var(--ink)}
+@media(min-width:860px){.fig{max-height:44vh}}@media(max-width:600px){.fig text{font-size:21px}#f5 text{font-size:15px}#full{display:none}#pager span{min-width:48px;font-size:15px}#pager button{width:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#bar{position:sticky;top:0;z-index:5;height:56px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;padding:0 max(2vw,12px)}
+#bar nav{display:flex;flex:1;gap:2px;overflow-x:auto;scrollbar-width:none}#bar a{flex:none;padding:10px 11px;color:inherit;text-decoration:none;font-weight:600;border-radius:8px;min-height:44px}
+#bar a.on{background:var(--foam)}#bar button{flex:none;padding:0 12px}
+#pager{position:fixed;z-index:6;right:max(2vw,12px);bottom:14px;display:flex;align-items:center;gap:4px;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px}
+#pager button{border:0;width:44px;padding:0;font-size:24px;line-height:1}#pager span{min-width:58px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+<header id="bar"><nav aria-label="Topics"><a href="#start">Start</a><a href="#ratios">15.1</a><a href="#bearings">15.2</a><a href="#elevation">15.3</a><a href="#solids">15.4</a><a href="#graphs">15.5</a><a href="#area">15.6</a><a href="#rules">15.7</a><a href="#finish">Methods</a><a href="#quiz">Quiz</a><a href="#homework">Homework</a></nav><button id="zh" aria-pressed="true">中文</button><button id="full">Full screen</button></header>
+
+<style>
+#start{position:relative;min-height:max(600px,calc(100svh - 56px));background:#8fd6e4;color:#06303f;overflow:hidden}
+#sea{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:ew-resize}#sea text{fill:#06303f}
+#start .top{position:relative;padding:clamp(24px,4vw,48px) max(5vw,16px) 0;display:grid;gap:10px;max-width:760px;pointer-events:none}#start .zh{color:#0b4152}
+#read{font:700 clamp(21px,2.6vw,30px)/1.3 "Barlow Semi Condensed",sans-serif}
+#start label{position:absolute;left:max(5vw,16px);bottom:8px;width:min(420px,55vw);color:#fff}
+</style>
+<section id="start" data-s>
+<svg id="sea" role="img" aria-label="A lighthouse on a cliff looking down at a boat. The angle of depression changes as the boat moves."></svg>
+<div class="top"><h1>How far away is the boat?</h1><p>The lighthouse keeper can't measure across water. She measures one <b>angle</b>, and trigonometry gives her the distance.</p><p class="zh">守燈塔的人只量一個角度，就能算出船有多遠。拖動小船看看。</p><p id="read" aria-live="polite"></p></div>
+<label class="sl" for="boat">Move the boat<input id="boat" type="range" min="0" max="100" value="30"></label>
+</section>
+
+<style>
+#cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+#cards button{text-align:left;padding:16px 18px;min-height:128px;display:grid;gap:6px;align-content:start;background:var(--card);border-color:var(--line);font-weight:400}
+#cards b{font:700 23px/1.15 "Barlow Semi Condensed",sans-serif}#cards i{font-style:normal;font-weight:600;color:var(--red);visibility:hidden}#cards [aria-expanded=true] i{visibility:visible}
+</style>
+<section class="slide foam" id="words" data-s><div class="col"><h2>Nine words you will meet in every question</h2><p>Say what each word means in Chinese, then press the card to check.</p><div id="cards"></div></div></section>
+
+<section class="slide" id="ratios" data-s><div class="two"><div class="col"><h2>The angle fixes the ratios</h2>
+<p>Change the size. The sides grow, but the three ratios stay the same. Only the <b>angle</b> changes them.</p><p class="zh">放大三角形，邊長會變，但三個比值不變；只有角度改變時，比值才會變。</p>
+<div class="f"><div>sin θ = <span class="red">opp</span> / hyp = <span id="r1"></span></div><div>cos θ = <span class="blue">adj</span> / hyp = <span id="r2"></span></div><div>tan θ = <span class="red">opp</span> / <span class="blue">adj</span> = <span id="r3"></span></div></div>
+<p>Remember <b>SOH CAH TOA</b>. Always label the sides from the angle you are using.</p></div>
+<div class="col"><svg class="fig" id="f1" viewBox="0 0 480 330" role="img" aria-label="Right-angled triangle with adjustable angle and size"></svg>
+<label class="sl" for="a1"><span>Angle θ: <span id="a1v"></span></span><input id="a1" type="range" min="15" max="60" value="35"></label><label class="sl" for="z1">Size<input id="z1" type="range" min="45" max="100" value="80"></label></div></div></section>
+<section class="slide deep" id="ratios-practice" data-s data-t="0"></section>
+
+<section class="slide foam" id="bearings" data-s><div class="two"><div class="col"><h2>A bearing hides a right-angled triangle</h2>
+<p>A bearing starts at <b>north</b>, turns <b>clockwise</b> and has <b>three digits</b>. Drag the ship round the compass.</p><p class="zh">方位角從正北開始、順時針量、寫成三位數。畫出南北線，就會出現直角三角形。</p>
+<div class="f" id="b2"></div>
+<p>No angle in the question? Two sides give you the third with Pythagoras: a² + b² = c².</p></div>
+<div class="col"><svg class="fig" id="f2" viewBox="0 0 480 400" role="img" aria-label="Compass with a ship on an adjustable bearing"></svg><label class="sl" for="a2">Bearing<input id="a2" type="range" min="1" max="359" value="60"></label></div></div></section>
+<section class="slide deep" id="bearings-practice" data-s data-t="1"></section>
+
+<section class="slide" id="elevation" data-s><div class="two"><div class="col"><h2>Looking up and looking down give the same angle</h2>
+<p><b>Elevation</b> goes up from the horizontal. <b>Depression</b> goes down from the horizontal. The two horizontals are parallel, so the angles are equal.</p><p class="zh">仰角和俯角都從水平線量。兩條水平線平行，內錯角相等，所以兩個角一樣大。</p>
+<div class="f" id="b3"></div></div>
+<div class="col"><svg class="fig" id="f3" viewBox="0 0 480 330" role="img" aria-label="A person looking up at a tower, with elevation and depression marked"></svg><label class="sl" for="a3">Walk away from the tower<input id="a3" type="range" min="30" max="115" value="80"></label></div></div></section>
+<section class="slide deep" id="elevation-practice" data-s data-t="2"></section>
+
+<section class="slide foam" id="solids" data-s><div class="two"><div class="col"><h2>Every 3D problem is two flat triangles</h2>
+<p>To find AG, first cross the floor to C, then go straight up to G.</p><p class="zh">先在底面找出 AC，再往上到 G。每一步都是直角三角形，把它單獨畫成平面圖再算。</p>
+<div class="row" id="st4"><button data-v="1" aria-pressed="false">Floor triangle ABC</button><button data-v="2" aria-pressed="true">Upright triangle ACG</button></div>
+<div class="f" id="b4"></div><p>AC is the shadow of AG on the floor, so angle GAC is the angle between the line and the plane.</p></div>
+<div class="col"><svg class="fig" id="f4" viewBox="0 0 480 380" role="img" aria-label="Cuboid ABCDEFGH that can be turned"></svg><label class="sl" for="a4">Turn the box<input id="a4" type="range" min="10" max="80" value="32"></label><label class="sl" for="h4">Height CG<input id="h4" type="range" min="4" max="14" value="9"></label></div></div></section>
+<section class="slide deep" id="solids-practice" data-s data-t="3"></section>
+
+<section class="slide" id="graphs" data-s><div class="col"><h2>One height on the wave, two angles underneath</h2>
+<p>Your calculator gives one solution. The graph shows the second. Move the angle and watch the partner point.</p><p class="zh">計算機只給一個解，圖形會告訴你另一個。同樣高度的兩個點，就是兩個解。</p>
+<div class="row" id="fn"><button data-v="sin" aria-pressed="true">y = sin x</button><button data-v="cos" aria-pressed="false">y = cos x</button><button data-v="tan" aria-pressed="false">y = tan x</button></div>
+<svg class="fig" id="f5" role="img" aria-label="Graph with two angles that have the same value"></svg>
+<label class="sl" for="a5">Angle x<input id="a5" type="range" min="0" max="360" value="35"></label><div class="f" id="b5" aria-live="polite"></div></div></section>
+<section class="slide deep" id="graphs-practice" data-s data-t="4"></section>
+
+<section class="slide foam" id="area" data-s><div class="two"><div class="col"><h2>Open the angle and the area changes</h2>
+<p>The two sides stay 8 cm and 6 cm. The height is 6 sin C, so half base times height becomes:</p><div class="f">Area = ½ab sin C</div><p class="zh">高 = b sin C，代進「底 × 高 ÷ 2」。角 C 一定要是 a 和 b 的夾角。</p><div class="f" id="b6"></div>
+<p>The area is largest at 90°. Angles such as 50° and 130° give the same area.</p></div>
+<div class="col"><svg class="fig" id="f6" viewBox="0 0 480 330" role="img" aria-label="Triangle with sides 8 and 6 and an adjustable included angle"></svg><label class="sl" for="a6">Angle C<input id="a6" type="range" min="10" max="170" value="50"></label></div></div></section>
+<section class="slide deep" id="area-practice" data-s data-t="5"></section>
+
+<style>#know{display:grid;gap:8px}#know button{text-align:left;padding:8px 16px}#rule{min-height:92px}</style>
+<section class="slide" id="rules" data-s><div class="two"><div class="col"><h2>No right angle? Look at what you know</h2>
+<p>Side a is opposite angle A, b opposite B, c opposite C. Pick what the question gives you.</p><p class="zh">小寫的邊對著同字母的角。先看題目給了什麼，再選公式。</p>
+<div id="know"><button data-v="0" aria-pressed="true">A side and its opposite angle, plus one more</button><button data-v="1" aria-pressed="false">Two sides and the angle between them</button><button data-v="2" aria-pressed="false">All three sides</button></div><div id="rule" aria-live="polite"></div></div>
+<div class="col"><svg class="fig" id="f7" viewBox="0 0 480 310" role="img" aria-label="Triangle ABC with adjustable angles"></svg><label class="sl" for="a7">Angle A<input id="a7" type="range" min="30" max="85" value="55"></label><label class="sl" for="c7">Angle B<input id="c7" type="range" min="30" max="85" value="70"></label><div class="f" id="b7"></div></div></div></section>
+<section class="slide deep" id="rules-practice" data-s data-t="6"></section>
+
+<style>
+.deep{background:var(--sea);color:#fff;--ink:#fff;--sub:#c4e4e6;--bg:#075a75;--red:#ffb3a8}.deep h2{margin-bottom:22px}.deep .two{align-items:start}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:20px}.steps li{padding:10px 14px;background:rgb(255 255 255/.12);border-radius:8px}.steps li[hidden]{display:block;visibility:hidden}
+.q{display:grid;gap:10px;padding-bottom:20px}.q+.q{border-top:1px solid rgb(255 255 255/.35);padding-top:20px}.q label{font-size:19px;font-weight:500}
+.q input{width:130px;height:46px;border:0;border-radius:8px;background:#fff;color:#06303f;padding:0 12px;font-size:19px}.q output{font-weight:600;min-height:1.5em;display:block}.deep button{border-color:#fff}.deep button.go{background:#fff;color:#075a75}
+#finish .m{display:grid;gap:10px;padding:14px 0;border-top:1px solid var(--line)}#finish .m p{font-size:19px;font-weight:500}#finish .ok{background:var(--ink);color:var(--bg)}#finish .no{text-decoration:line-through;opacity:.65}
+@media(min-width:860px){#ms{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}}#score{font:700 32px "Barlow Semi Condensed",sans-serif}
+</style>
+<section class="slide foam" id="finish" data-s><div class="col"><h2>Choose the method before you calculate</h2><p>Six questions, no calculator. Which tool fits?</p><p class="zh">先不要算，只選方法。會選方法，就贏一半。</p><div id="ms"></div><div class="row"><span id="score" aria-live="polite"></span><button id="again">Start again</button></div></div></section>
+<style>
+#qz{display:grid;gap:0 48px}@media(min-width:860px){#qz{grid-template-columns:1fr 1fr}}#qz .m{display:grid;gap:10px;align-content:start;padding:14px 0;border-top:1px solid var(--line)}#qz .m p{font-size:19px;font-weight:500}#qz .ok{background:var(--ink);color:var(--bg);opacity:1}#qz .no{text-decoration:line-through;opacity:.65}#qs{font:700 32px "Barlow Semi Condensed",sans-serif}
+#hw{display:grid;gap:16px}#hw input[type=text]{width:100%;height:48px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px}#hw label{font-weight:600;display:grid;gap:6px}#hw input[type=file]{padding:12px;border:2px dashed var(--line);border-radius:8px;width:100%}
+#hw .go{background:var(--ink);color:var(--bg);font-size:19px;min-height:52px}#hw .go:disabled{opacity:.5;cursor:default}#thumbs{display:flex;flex-wrap:wrap;gap:10px}#thumbs img{width:88px;height:88px;object-fit:cover;border-radius:8px}#hs{font-weight:600;min-height:1.5em}
+#tasks{margin:0;padding-left:24px;display:grid;gap:10px;font-size:19px}#line[hidden]{display:none}#line:not([hidden]){display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--blue)}
+</style>
+<section class="slide" id="quiz" data-s><div class="col"><h2>Quick quiz</h2><p>Choose an answer. You will see at once whether it is right.</p><p class="zh">選一個答案，馬上知道對不對。</p><div id="qz"></div><div class="row"><span id="qs" aria-live="polite"></span><button id="qr">Start again</button></div></div></section>
+<section class="slide foam" id="homework" data-s><div class="two" style="align-items:start"><div class="col"><h2 id="ht">Homework</h2><p id="hd"></p><ol id="tasks"></ol></div>
+<form id="hw" class="col"><h3>Send your work</h3><p class="zh">拍下作業，選好照片後按送出。看到「Sent」才算交成功。</p>
+<label for="hn">Your name<input type="text" id="hn" maxlength="40" autocomplete="off" required></label><label for="hc">Class code<input type="text" id="hc" maxlength="40" autocomplete="off" autocapitalize="off" required></label>
+<label for="hf">Photos of your work (up to 6)<input type="file" id="hf" accept="image/*" multiple required></label><div id="thumbs"></div><button class="go" id="hb">Send homework</button><div id="hs" role="status"></div><a id="line" hidden target="_blank" rel="noopener">Send it on LINE instead</a></form></div></section>
+<div id="pager"><button id="prev" aria-label="Previous slide">‹</button><span id="count"></span><button id="next" aria-label="Next slide">›</button></div>
+
+<script>{
+const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)],R=Math.PI/180;
+const sn=d=>Math.sin(d*R),cs=d=>Math.cos(d*R),tn=d=>Math.tan(d*R),as=x=>Math.asin(x)/R,ac=x=>Math.acos(x)/R,at=x=>Math.atan(x)/R;
+const n1=x=>x.toFixed(1),n2=x=>x.toFixed(2),s3=x=>Number(x.toPrecision(3)).toString(),neg=s=>String(s).replace('-','−');
+const L=(a,b,c='var(--ink)',w=3,e='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${e}/>`;
+const T=(x,y,s,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${s}</text>`;
+const P=(ps,f,e='')=>`<polygon points="${ps.map(p=>p.join()).join(' ')}" fill="${f}" ${e}/>`;
+const arc=(v,p,q,r,c='var(--ink)')=>{const g=z=>Math.atan2(z[1]-v[1],z[0]-v[0]),a=g(p),b=g(q),d=((b-a+3*Math.PI)%(2*Math.PI))-Math.PI;return `<path d="M${v[0]+r*Math.cos(a)} ${v[1]+r*Math.sin(a)}A${r} ${r} 0 0 ${d>0?1:0} ${v[0]+r*Math.cos(b)} ${v[1]+r*Math.sin(b)}" fill="none" stroke="${c}" stroke-width="2.5"/>`};
+const sq=(v,p,q,r=14)=>{const u=z=>{const d=Math.hypot(z[0]-v[0],z[1]-v[1]);return[(z[0]-v[0])/d*r,(z[1]-v[1])/d*r]},a=u(p),b=u(q);return `<path d="M${v[0]+a[0]} ${v[1]+a[1]}l${b.join(' ')}l${-a[0]} ${-a[1]}" fill="none" stroke="var(--ink)" stroke-width="2"/>`};
+const dash='stroke-dasharray="7 7"',red='var(--red)',blue='var(--blue)',val=i=>+$(i).value;
+const drag=(el,fn)=>{let on=false;const go=e=>{const r=el.getBoundingClientRect();fn((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)};el.addEventListener('pointerdown',e=>{on=true;try{el.setPointerCapture(e.pointerId)}catch{}go(e)});el.addEventListener('pointermove',e=>on&&go(e));for(const k of['pointerup','pointercancel'])el.addEventListener(k,()=>on=false)};
+const set=(id,v,f)=>{const e=$(id);e.value=Math.max(+e.min,Math.min(+e.max,v));f()};
+const press=(box,fn)=>$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;all('button',$(box)).forEach(x=>x.setAttribute('aria-pressed',x===b));fn()}),chosen=box=>$(box).querySelector('[aria-pressed=true]').dataset.v;
+
+/* harbour */
+const geo=()=>{const e=$('sea'),W=e.clientWidth,H=e.clientHeight,lx=W-Math.max(74,W*.1),ly=H*.55,sy=H*.82;return{W,H,lx,ly,sy,near:lx-Math.max(64,W*.07)-30,far:46}};
+const sea=()=>{const{W,H,lx,ly,sy,near,far}=geo();if(!W)return;const bx=near-(near-far)*val('boat')/100,k=(sy-ly)/40,d=(lx-bx)/k,a=at(40/d),hz=H*.68;
+const cl=lx-Math.max(64,W*.07),cy=ly+(sy-ly)*.52,ink='#06303f',rd='#c8241b';
+let w='';for(let j=0;j<3;j++){const y=sy+16+j*(H-sy)/3.4;let p=`M0 ${y}`;for(let x=0;x<=W+60;x+=60)p+=`q15 -9 30 0t30 0`;w+=`<path d="${p}V${H}H0Z" fill="${['#0a7c98','#08688a','#075a75'][j]}"/>`}
+$('sea').innerHTML=`<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fcfe2"/><stop offset="1" stop-color="#e3f7ee"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58b9c9"/><stop offset="1" stop-color="#0f8aa5"/></linearGradient></defs>
+<rect width="${W}" height="${hz}" fill="url(#g1)"/><circle cx="${W*.86}" cy="${H*.13}" r="${Math.min(46,W*.07)}" fill="#fff"/>
+<path d="M0 ${hz}L${W*.1} ${hz-34}L${W*.2} ${hz-16}L${W*.33} ${hz-48}L${W*.5} ${hz}Z" fill="#8cc9cf"/><rect y="${hz}" width="${W}" height="${H-hz}" fill="url(#g2)"/>
+<path d="M${cl} ${H}L${cl+8} ${cy+30}Q${cl+10} ${cy} ${cl+34} ${cy}H${W}V${H}Z" fill="#e9dcc3"/><path d="M${cl} ${H}L${cl+8} ${cy+30}Q${cl+10} ${cy} ${cl+34} ${cy}L${cl+44} ${H}Z" fill="#c9b793"/><path d="M${cl+14} ${cy+6}Q${cl+20} ${cy-6} ${cl+40} ${cy-6}H${W}V${cy+8}H${cl+30}Z" fill="#4f9a62"/>
+<path d="M${lx-19} ${cy}L${lx-12} ${ly+12}H${lx+12}L${lx+19} ${cy}Z" fill="#fff"/><path d="M${lx+4} ${cy}V${ly+12}H${lx+12}L${lx+19} ${cy}Z" fill="#d5e4e2"/><path d="M${lx-16.5} ${cy-(cy-ly)*.3}H${lx+16.5}L${lx+14.6} ${cy-(cy-ly)*.55}H${lx-14.6}Z" fill="${rd}"/>
+<rect x="${lx-17}" y="${ly+9}" width="34" height="5" fill="${ink}"/><rect x="${lx-10}" y="${ly-9}" width="20" height="18" fill="#fff6c9" stroke="${ink}" stroke-width="2"/><path d="M${lx-15} ${ly-9}L${lx} ${ly-24}L${lx+15} ${ly-9}Z" fill="${rd}"/>${w}
+${L([lx,ly],[Math.max(14,bx-40),ly],ink,2.5,dash)}${L([lx,ly],[bx,sy],rd,3.5)}${L([bx,ly],[bx,sy-46],ink,2,'stroke-dasharray="3 7"')}${arc([lx,ly],[0,ly],[bx,sy],Math.min(92,(lx-bx)*.5),ink)}
+<g transform="translate(${bx} ${sy})"><path d="M-34 0H34L24 17H-24Z" fill="#fff"/><path d="M6 0H34L24 17H4Z" fill="#cfe0df"/><path d="M-34 0H34L32 4H-32Z" fill="${rd}"/><path d="M0 -4V-46" stroke="${ink}" stroke-width="3"/><path d="M4 -44Q26 -24 26 -6H4Z" fill="#fff"/><path d="M-4 -38Q-20 -20 -20 -6H-4Z" fill="#e8f3f1"/></g>`;
+$('read').textContent=`Angle of depression ${n1(a)}°, so distance = 40 ÷ tan ${n1(a)}° = ${Math.round(d)} m`};
+$('boat').oninput=sea;drag($('sea'),x=>{const g=geo();set('boat',(g.near-x*g.W)/(g.near-g.far)*100,sea)});
+
+/* words */
+$('cards').innerHTML=[['hypotenuse','the longest side, opposite the right angle','斜邊'],['opposite','the side facing your angle','對邊'],['adjacent','the side next to your angle, not the hypotenuse','鄰邊'],['bearing','an angle clockwise from north, with three digits','方位角'],['angle of elevation','looking up from the horizontal','仰角'],['angle of depression','looking down from the horizontal','俯角'],['included angle','the angle between two given sides','夾角'],['plane','a flat surface, such as a floor','平面'],['period','how far before a graph repeats','週期']].map(([a,b,c])=>`<button aria-expanded="false"><b>${a}</b><span>${b}</span><i lang="zh-Hant">${c}</i></button>`).join('');
+$('cards').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')};
+
+const d1=()=>{const a=val('a1'),h=val('z1')/100*(a>42?315:380)*(a>54?.98:1),A=[50,295],B=[50+h*cs(a),295],C=[B[0],295-h*sn(a)];
+$('f1').innerHTML=P([A,B,C],'var(--foam)')+L(A,B,blue,6)+L(B,C,red,6)+L(A,C,'var(--ink)',6)+sq(B,A,C)+arc(A,B,C,46)+T(A[0]+68,A[1]-12,'θ')+T((A[0]+B[0])/2,322,`adj ${n1(h*cs(a)/30)}`,'middle',blue)+T(B[0]+12,(B[1]+C[1])/2,`opp ${n1(h*sn(a)/30)}`,'start',red)+T((A[0]+C[0])/2-12,(A[1]+C[1])/2-12,`hyp ${n1(h/30)}`,'end');
+$('a1v').textContent=a+'°';$('r1').textContent=n2(sn(a));$('r2').textContent=n2(cs(a));$('r3').textContent=n2(tn(a))};$('a1').oninput=$('z1').oninput=d1;
+
+const d2=()=>{const b=val('a2'),O=[240,200],r=140,Q=[240+r*sn(b),200-r*cs(b)],N=[240,Q[1]];let k='';for(let i=0;i<360;i+=30)k+=L([240+(r+10)*sn(i),200-(r+10)*cs(i)],[240+(r+20)*sn(i),200-(r+20)*cs(i)],'var(--ink)',2);
+const big=b>180?1:0,nd=10*cs(b),ea=10*sn(b),ax=b%90!==0;
+$('f2').innerHTML=`<circle cx="240" cy="200" r="${r+20}" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>`+k+T(240,26,'N')+T(415,206,'E')+T(240,390,'S')+T(64,206,'W')+(ax?P([O,N,Q],'var(--foam)'):'')+L([240,42],[240,358],'var(--line)',2)+(ax?L(O,N,blue,6)+L(N,Q,red,6)+sq(N,O,Q,10):'')+L(O,Q,'var(--ink)',5)+`<path d="M240 158A42 42 0 ${big} 1 ${240+42*sn(b)} ${200-42*cs(b)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+`<circle cx="${Q[0]}" cy="${Q[1]}" r="11" fill="var(--red)" stroke="var(--card)" stroke-width="3"/>`;
+$('b2').innerHTML=`<div>Bearing ${String(b).padStart(3,'0')}°, distance 10 km</div><div class="blue">${n2(Math.abs(nd))} km ${nd>=0?'north':'south'}</div><div class="red">${n2(Math.abs(ea))} km ${ea>=0?'east':'west'}</div>`};$('a2').oninput=d2;
+drag($('f2'),(x,y)=>{const t=Math.atan2(x*480-240,200-y*400)/R;set('a2',Math.round((t+360)%360),d2)});
+
+const d3=()=>{const d=val('a3'),k=3.3,g=295,tx=430,h=60,top=[tx,g-h*k],px=[tx-d*k,g],a=at(h/d);
+$('f3').innerHTML=`<rect y="${g}" width="480" height="40" fill="var(--foam)"/>`+`<path d="M${tx-15} ${g}L${tx-9} ${top[1]}H${tx+9}L${tx+15} ${g}Z" fill="var(--line)"/><path d="M${tx-14} ${top[1]}L${tx} ${top[1]-18}L${tx+14} ${top[1]}Z" fill="var(--red)"/>`+L(px,[tx,g],blue,5)+L([tx,g],top,red,5)+L([20,top[1]],top,'var(--ink)',2.5,dash)+L(px,top,'var(--ink)',4)+sq([tx,g],px,top)+arc(px,[tx,g],top,48)+arc(top,[0,top[1]],px,60)+`<circle cx="${px[0]}" cy="${g-4}" r="8" fill="var(--ink)"/>`+T((px[0]+tx)/2,g+24,`${d} m`,'middle',blue)+T(tx+18,g-90,'60','start',red)+T(tx-74,top[1]-10,'depression','end')+T(px[0]+58,g-12,'elevation','start');
+$('b3').innerHTML=`<div>tan θ = <span class="red">60</span> / <span class="blue">${d}</span></div><div>Elevation = depression = ${n1(a)}°</div>`};$('a3').oninput=d3;
+
+const d4=()=>{const f=val('a4'),h=val('h4'),v=chosen('st4'),k=14.5,pr=(x,y,z)=>{const X=x-6,Y=y-4.5,u=X*cs(f)+Y*sn(f),w=-X*sn(f)+Y*cs(f);return[240+u*k,285-w*k*.36-z*k]};
+const g=[[0,0],[12,0],[12,9],[0,9]],b=g.map(p=>pr(...p,0)),t=g.map(p=>pr(...p,h)),G=t[2],[A,B,C,D]=b;
+$('f4').innerHTML=P(v==1?[A,B,C]:[A,C,G],'var(--red)','opacity=".22"')+[0,1,2,3].map(i=>L(b[i],b[(i+1)%4],'var(--ink)',2,i>1?dash:'')+L(t[i],t[(i+1)%4],'var(--ink)',2)+L(b[i],t[i],'var(--ink)',2,i==3?dash:'')).join('')+L(A,C,blue,5)+(v==1?L(A,B,red,5)+L(B,C,red,5):L(C,G,red,5)+L(A,G,'var(--ink)',5)+arc(A,C,G,38))+[[A,'A',-14,12],[B,'B',2,24],[C,'C',16,8],[D,'D',-14,-6],[t[0],'E',-14,2],[t[1],'F',12,20],[G,'G',14,-4],[t[3],'H',-4,-10]].map(([p,s,x,y])=>T(p[0]+x,p[1]+y,s)).join('');
+$('b4').innerHTML=v==1?'<div>AB = 12 cm, BC = 9 cm</div><div class="blue">AC = √(12² + 9²) = 15 cm</div>':`<div>AG = √(15² + ${h}²) = ${s3(Math.hypot(15,h))} cm</div><div>Angle GAC = tan⁻¹(${h}/15) = ${n1(at(h/15))}°</div>`};$('a4').oninput=$('h4').oninput=d4;press('st4',d4);
+
+const d5=()=>{const e=$('f5'),W=e.clientWidth,H=Math.max(200,Math.min(330,innerHeight*.29));if(!W)return;e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';
+const m=chosen('fn'),F={sin:sn,cos:cs,tan:tn}[m],x=val('a5'),lim=m=='tan'?3:1,X=v=>34+v/360*(W-58),Y=v=>H/2-8-v/lim*(H/2-34);
+let s='';for(let i=0;i<=360;i+=90)s+=L([X(i),18],[X(i),H-28],m=='tan'&&i%180?'var(--red)':'var(--line)',m=='tan'&&i%180?2:1.5,m=='tan'&&i%180?dash:'')+T(X(i),H-6,i+'°');
+s+=L([X(0),Y(0)],[X(360),Y(0)],'var(--ink)',2)+T(28,Y(lim)+6,lim,'end')+T(28,Y(0)+6,'0','end')+T(28,Y(-lim)+6,'−'+lim,'end');
+const seg=m=='tan'?[[0,71.5],[108.5,251.5],[288.5,360]]:[[0,360]];s+=seg.map(([a,b])=>`<polyline points="${Array.from({length:121},(_,i)=>{const q=a+(b-a)*i/120;return X(q)+','+Y(F(q))}).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="4"/>`).join('');
+const und=m=='tan'&&x%180==90,y=F(x);let o=m=='sin'?(180-x+360)%360:m=='cos'?360-x:(x+180)%360;if(m=='sin'&&x==360)o=180;
+if(!und&&Math.abs(y)<=lim+1e-9){s+=L([X(0),Y(y)],[X(360),Y(y)],'var(--ink)',2,dash);for(const[q,c]of[[o,'var(--ink)'],[x,'var(--red)']])s+=L([X(q),Y(0)],[X(q),Y(y)],c,2.5)+`<circle cx="${X(q)}" cy="${Y(y)}" r="9" fill="${c}"/>`}
+e.innerHTML=s;const how={sin:x<=180?'180° − x':'540° − x',cos:'360° − x',tan:x<180?'x + 180°':'x − 180°'}[m];
+$('b5').innerHTML=und?`tan ${x}° is undefined. The dashed line is an asymptote.`:`${m} ${x}° = ${neg(n2(y))}. `+(o==x?'This is a turning point, so it has no partner.':`<span class="red">${x}°</span> and ${o}° have the same value (${how}).`)};$('a5').oninput=d5;press('fn',d5);
+drag($('f5'),x=>{const W=$('f5').clientWidth;set('a5',Math.round((x*W-34)/(W-58)*360),d5)});
+
+const d6=()=>{const c=val('a6'),k=26,C=[c>90?215:40,280],B=[C[0]+8*k,280],A=[C[0]+6*k*cs(c),280-6*k*sn(c)],F=[A[0],280];
+$('f6').innerHTML=P([A,B,C],'var(--blue)','opacity=".2"')+(c>90?L(F,C,'var(--ink)',2,dash):'')+L(A,F,red,3,dash)+(Math.abs(c-90)>3?sq(F,[F[0]+(c>90?1:-1)*9,280],A,11):'')+L(C,B,'var(--ink)',5)+L(C,A,'var(--ink)',5)+L(A,B,'var(--ink)',3)+arc(C,B,A,34)+T(C[0],305,'C')+T(B[0]+12,300,'B')+T(A[0],A[1]-12,'A')+T((C[0]+B[0])/2,305,'a = 8')+T((A[0]+C[0])/2-10,(A[1]+C[1])/2-6,'b = 6','end');
+$('b6').innerHTML=`<div class="red">Height = 6 × sin ${c}° = ${n2(6*sn(c))} cm</div><div>Area = ½ × 8 × 6 × sin ${c}° = ${n1(24*sn(c))} cm²</div>`};$('a6').oninput=d6;
+
+const d7=()=>{const A=val('a7'),B=val('c7'),C=180-A-B,c=10,a=c*sn(A)/sn(C),b=c*sn(B)/sn(C),h=b*sn(A),k=Math.min(30,225/h),x0=240-c*k/2,pA=[x0,275],pB=[x0+c*k,275],pC=[x0+b*cs(A)*k,275-h*k],i=+chosen('know'),hi=(j)=>[[1,1,0],[1,1,0],[1,1,1]][i][j],q=[['BC','a'],['CA','b'],['AB','c']];
+$('f7').innerHTML=P([pA,pB,pC],'var(--foam)')+L(pB,pC,i==1?'var(--ink)':red,i==1?3:7)+L(pA,pC,i?red:'var(--ink)',i?7:3)+L(pA,pB,i?red:'var(--ink)',i?7:3)+(i<2?arc(pA,pB,pC,34,red):arc(pA,pB,pC,34))+T(pA[0]-14,284,'A')+T(pB[0]+14,284,'B')+T(pC[0],pC[1]-10,'C')+T((pB[0]+pC[0])/2+12,(pB[1]+pC[1])/2,`a = ${n1(a)}`,'start')+T((pA[0]+pC[0])/2-12,(pA[1]+pC[1])/2,`b = ${n1(b)}`,'end')+T(240,302,'c = 10');
+$('rule').innerHTML=[`<h3>Sine rule</h3><div class="f">a / sin A = b / sin B = c / sin C</div><p class="zh">有一組「對邊對角」就用正弦定理。</p>`,`<h3>Cosine rule for a side</h3><div class="f">a² = b² + c² − 2bc cos A</div><p class="zh">兩邊和夾角，求第三邊。</p>`,`<h3>Cosine rule for an angle</h3><div class="f">cos A = (b² + c² − a²) / 2bc</div><p class="zh">三邊都知道，求角。</p>`][i];
+$('b7').innerHTML=i==0?`a/sin A = b/sin B = c/sin C = ${n2(a/sn(A))}`:i==1?`a² = ${n1(b)}² + 10² − 2 × ${n1(b)} × 10 × cos ${A}°, so a = ${n1(a)}`:`cos A = ${neg(n2(cs(A)))}, so A = ${A}°`};$('a7').oninput=$('c7').oninput=d7;press('know',d7);
+
+/* practice: heading, example, steps, [question, answer, unit, solution] */
+const a7=Math.sqrt(81+49-126*cs(52)),X=[
+['Pick the ratio, then solve','A 15 m ramp rises at 28°. How high does it reach?',['Label the sides: we have hyp, we want opp.','Opp and hyp means sin: sin 28° = h / 15',`h = 15 × sin 28° = ${n2(15*sn(28))} m`],
+[['The opposite side is 9 cm and the adjacent side is 12 cm. Find the angle.',at(.75),'°',`tan⁻¹(9/12) = ${n1(at(.75))}°`],['The adjacent side is 10 cm and the angle is 42°. Find the hypotenuse.',10/cs(42),'cm',`cos 42° = 10/hyp, so hyp = 10 ÷ cos 42° = ${n1(10/cs(42))} cm`]]],
+['Sketch it before you solve it','A boat sails 6 km east, then 8 km north. Find its distance and bearing from the start.',['East and north meet at a right angle, so use Pythagoras.','Distance = √(6² + 8²) = 10 km',`From north: tan θ = 6/8, so θ = ${n1(at(.75))}°`,`The bearing is 0${n1(at(.75))}°`],
+[['A 5 m ladder leans on a wall. Its foot is 1.5 m from the wall. How high does it reach?',Math.sqrt(22.75),'m',`√(5² − 1.5²) = ${n2(Math.sqrt(22.75))} m`],['A plane flies 200 km on a bearing of 035°. How far north does it go?',200*cs(35),'km',`200 × cos 35° = ${s3(200*cs(35))} km`]]],
+['Start from the horizontal','You stand 35 m from a flagpole. Your eyes are 1.5 m above the ground. The angle of elevation of the top is 24°. How tall is the pole?',['The triangle starts at your eyes, not at your feet.',`Height above your eyes = 35 × tan 24° = ${n2(35*tn(24))} m`,`Add your eye height: ${n2(35*tn(24))} + 1.5 = ${n1(35*tn(24)+1.5)} m`],
+[['From the top of a 45 m cliff, the angle of depression of a boat is 18°. How far is the boat from the foot of the cliff?',45/tn(18),'m',`45 ÷ tan 18° = ${s3(45/tn(18))} m`],['A 24 m building makes an 18 m shadow. Find the angle of elevation of the sun.',at(24/18),'°',`tan⁻¹(24/18) = ${n1(at(24/18))}°`]]],
+['Draw the flat triangle first','A room is 6 m long, 4 m wide and 3 m high. Find the angle between its longest diagonal and the floor.',['Floor diagonal = √(6² + 4²) = √52 m','Upright triangle: opp = 3, adj = √52',`Angle = tan⁻¹(3/√52) = ${n1(at(3/Math.sqrt(52)))}°`],
+[['Find the longest diagonal of a cube with sides of 10 cm.',Math.sqrt(300),'cm',`√(10² + 10² + 10²) = ${n1(Math.sqrt(300))} cm`],['A pyramid has a square base of side 6 cm. Its top is 7 cm above the centre of the base. Find the angle between a sloping edge and the base.',at(7/Math.sqrt(18)),'°',`Half the base diagonal is √18. tan⁻¹(7/√18) = ${n1(at(7/Math.sqrt(18)))}°`]]],
+['Find the first angle, then its partner','Solve sin x = 0.6 for 0° ≤ x ≤ 360°.',[`x = sin⁻¹ 0.6 = ${n1(as(.6))}°`,'For sine, the partner is 180° − x.',`180° − ${n1(as(.6))}° = ${n1(180-as(.6))}°`,`x = ${n1(as(.6))}° or ${n1(180-as(.6))}°`],
+[['cos x = 0.25 for 0° ≤ x ≤ 360°. Give the larger solution.',360-ac(.25),'°',`${n1(ac(.25))}° and 360° − ${n1(ac(.25))}° = ${n1(360-ac(.25))}°`],['tan x = 1.5 for 0° ≤ x ≤ 360°. Give the larger solution.',180+at(1.5),'°',`${n1(at(1.5))}° and ${n1(at(1.5))}° + 180° = ${n1(180+at(1.5))}°`]]],
+['Two sides and the angle between them','A sail has edges of 11 m and 9 m that meet at 70°. Find its area.',['70° is between the two sides, so it is the included angle.','Area = ½ × 11 × 9 × sin 70°',`Area = ${n1(49.5*sn(70))} m²`],
+[['Two sides are 6 cm and 7 cm. The included angle is 120°. Find the area.',21*sn(120),'cm²',`½ × 6 × 7 × sin 120° = ${n1(21*sn(120))} cm²`],['A triangle has an area of 15 cm². Two sides are 10 cm and 5 cm and the included angle is obtuse. Find it.',180-as(.6),'°',`sin θ = 15/25 = 0.6. Acute: ${n1(as(.6))}°. Obtuse: 180° − ${n1(as(.6))}° = ${n1(180-as(.6))}°`]]],
+['Name the rule before you use it','In triangle ABC, b = 9 cm, c = 7 cm and A = 52°. Find a.',['Two sides and the angle between them: cosine rule.','a² = 9² + 7² − 2 × 9 × 7 × cos 52°',`a² = ${n2(a7*a7)}`,`a = ${n2(a7)} cm`],
+[['A = 48°, B = 71° and a = 10 cm. Find b.',10*sn(71)/sn(48),'cm',`Sine rule: b = 10 × sin 71° ÷ sin 48° = ${n1(10*sn(71)/sn(48))} cm`],['A triangle has sides of 5 cm, 6 cm and 9 cm. Find the largest angle.',ac(-1/3),'°',`Opposite 9 cm: cos θ = (5² + 6² − 9²)/(2 × 5 × 6) = −20/60, so θ = ${n1(ac(-1/3))}°`]]]];
+all('[data-t]').forEach(s=>{const t=+s.dataset.t,[h,q,st,qs]=X[t];s.innerHTML=`<div><h2>${h}</h2><div class="two"><div class="col"><h3>Worked example</h3><p style="font-size:20px">${q}</p><ol class="steps">${st.map(x=>`<li hidden>${x}</li>`).join('')}</ol><div class="row"><button class="go" data-n>Next step</button><button data-r>Hide steps</button></div></div><div class="col"><h3>Your turn</h3><div>${qs.map((k,i)=>`<form class="q" data-i="${i}"><label for="q${t}${i}">${k[0]}</label><div class="row"><input id="q${t}${i}" inputmode="decimal" autocomplete="off"><span>${k[2]}</span><button class="go">Check</button><button type="button" data-a>Solution</button></div><output for="q${t}${i}"></output></form>`).join('')}</div></div></div></div>`;
+s.addEventListener('click',e=>{const b=e.target;if('n'in b.dataset){const l=s.querySelector('.steps [hidden]');if(l)l.hidden=false}if('r'in b.dataset)all('.steps li',s).forEach(l=>l.hidden=true);if('a'in b.dataset){const f=b.closest('form');f.querySelector('output').textContent=qs[f.dataset.i][3]}
+const left=all('.steps [hidden]',s).length;s.querySelector('[data-n]').disabled=!left;s.querySelector('[data-n]').textContent=left?'Next step':'All steps shown'});
+s.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=qs[f.dataset.i],raw=f.querySelector('input').value.trim().replace(/[°,\s]|cm²?|km|m/g,''),v=raw===''?NaN:+raw,o=f.querySelector('output');o.textContent=Number.isNaN(v)?'Type a number first.':Math.abs(v-k[1])<=Math.max(.06,k[1]*.003)?'Correct. '+k[3]:Math.abs(v-k[1])<=k[1]*.02?'Very close. Check your rounding.':'Not yet. Is your calculator in degrees? Sketch it and try again.'})});
+
+/* method quiz */
+const M=['Pythagoras','SOH CAH TOA','Sine rule','Cosine rule','½ab sin C'],Q=[['A right-angled triangle has sides of 7 cm and 24 cm. Find the third side.',0,'Right angle, sides only.'],['A kite string is 30 m long and makes 50° with the ground. How high is the kite?',1,'Right angle, one side and one angle.'],['A = 40°, a = 8 cm and B = 65°. Find b.',2,'a and A are an opposite pair.'],['Two paths of 3 km and 5 km leave a village at 75° to each other. How far apart are their ends?',3,'Two sides and the included angle.'],['Sides of 9 cm and 4 cm meet at 110°. How much space is inside the triangle?',4,'It asks for area.'],['A triangle has sides of 6, 7 and 11 cm. Find its largest angle.',3,'All three sides, no right angle.']];
+let got={};const quiz=()=>{$('ms').innerHTML=Q.map(([q,a,w],i)=>`<div class="m" data-i="${i}"><p>${q}</p><div class="row">${M.map((m,j)=>`<button data-j="${j}" class="${got[i]?.includes(j)?(j==a?'ok':'no'):''}">${m}</button>`).join('')}</div><span aria-live="polite">${got[i]?.includes(a)?'Yes. '+w:got[i]?'Look again at what you know.':'&nbsp;'}</span></div>`).join('');const f=Q.filter((q,i)=>got[i]?.[0]===q[1]).length,d=Q.filter((q,i)=>got[i]?.includes(q[1])).length;$('score').textContent=d<6?`${d} of 6 done`:`${f} of 6 right first time`};
+$('ms').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.closest('.m').dataset.i,j=+b.dataset.j;if(got[i]?.includes(Q[i][1]))return;got[i]=[...(got[i]||[]),j];quiz();$('ms').querySelector(`[data-i="${i}"] [data-j="${j}"]`).focus()};$('again').onclick=()=>{got={};quiz()};
+
+/* moving between slides */
+const S=all('[data-s]'),links=all('#bar a');let cur=0;
+const mark=()=>{const y=innerHeight*.45;cur=Math.max(0,S.findLastIndex?S.findLastIndex(s=>s.getBoundingClientRect().top<=y):S.filter(s=>s.getBoundingClientRect().top<=y).length-1);$('count').textContent=`${cur+1} / ${S.length}`;const id=S[cur].id.replace('-practice','').replace('words','start');links.forEach(a=>{const on=a.hash=='#'+id;if(on&&!a.classList.contains('on'))a.parentNode.scrollTo({left:a.offsetLeft-80});a.classList.toggle('on',on)})};
+const go=d=>{const t=S[Math.max(0,Math.min(S.length-1,cur+d))];t.scrollIntoView()};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);addEventListener('scroll',mark,{passive:true});
+addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey)return;if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});
+const lang=on=>{document.body.classList.toggle('nozh',!on);$('zh').setAttribute('aria-pressed',on)};$('zh').onclick=()=>lang(document.body.classList.contains('nozh'));
+$('full').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{$('full').hidden=true}};
+const draw=()=>{sea();d1();d2();d3();d4();d5();d6();d7();mark()};
+const start=(d={})=>{for(const[i,v]of Object.entries(d.v||{}))if($(i))$(i).value=v;got=d.got||{};if(d.nozh)lang(false);quiz();draw()};
+start();
+const sized=new ResizeObserver(()=>{sea();d5()});sized.observe($('start'));sized.observe($('graphs'));document.fonts?.ready.then(mark);
+}</script>
+<script src="config.js"></script><script src="questions.js"></script>
+<script>{
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+/* quiz: questions come from questions.js */
+const QS=window.QUESTIONS||[];let first={};
+const build=()=>{first={};$('qz').replaceChildren(...QS.map((k,i)=>{const b=el('div',null,'m'),row=el('div',null,'row'),out=el('span','\u00a0');out.setAttribute('aria-live','polite');let done=false;
+b.append(el('p',(i+1)+'. '+k.question));k.options.forEach(o=>{const u=el('button',o);u.type='button';u.onclick=()=>{if(done)return;const ok=o===k.answer;first[i]??=ok;u.className=ok?'ok':'no';done=ok;out.textContent=ok?'Correct. '+(k.why||''):'Not yet. Try another one.';score()};row.append(u)});b.append(row,out);b.finished=()=>done;return b}));score()};
+const score=()=>{const d=[...$('qz').children].filter(b=>b.finished()).length,f=Object.values(first).filter(Boolean).length;$('qs').textContent=d<QS.length?`${d} of ${QS.length} done`:`${f} of ${QS.length} right first time`};
+$('qr').onclick=build;build();
+/* homework: text and address come from config.js */
+const C=window.CONFIG||{},H=C.homework||{};$('ht').textContent=H.title||'Homework';$('hd').textContent=H.due||'';$('tasks').replaceChildren(...(H.tasks||[]).map(t=>el('li',t)));
+if(/^https:\/\//.test(C.lineUrl||'')){$('line').href=C.lineUrl;$('line').hidden=false}
+const say=t=>$('hs').textContent=t;let pics=[],busy=false,sent=false;
+if(!C.uploadUrl){$('hb').disabled=true;say('Uploading is not switched on yet. Ask your teacher.')}
+const load=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),m=new Image();m.onload=()=>{URL.revokeObjectURL(u);ok(m)};m.onerror=()=>{URL.revokeObjectURL(u);no(Error(f.name))};m.src=u});
+const small=async f=>{const m=await load(f),k=Math.min(1,1800/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*k);c.height=Math.round(m.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)};
+$('hf').onchange=async()=>{const fs=[...$('hf').files];pics=[];sent=false;$('thumbs').replaceChildren();if(fs.length>6){$('hf').value='';return say('Choose 6 photos or fewer.')}
+busy=true;$('hb').disabled=true;say('Preparing your photos...');try{for(const f of fs)pics.push(await small(f));$('thumbs').replaceChildren(...pics.map((p,i)=>{const m=el('img');m.src=p;m.alt='Photo '+(i+1);return m}));say(pics.length?`${pics.length} photo${pics.length>1?'s':''} ready. Can you read the writing?`:'')}catch(e){pics=[];$('hf').value='';say(`This photo can't be opened: ${e.message}. Take a screenshot of it and choose that.`)}busy=false;$('hb').disabled=!C.uploadUrl};
+$('hw').onsubmit=async e=>{e.preventDefault();if(busy||!C.uploadUrl)return;if(sent)return say('Already sent. Choose new photos to send more.');if(!pics.length)return say('Choose at least one photo.');
+busy=true;$('hb').disabled=true;say('Sending. Keep this page open...');try{const r=await fetch(C.uploadUrl,{method:'POST',body:JSON.stringify({name:$('hn').value.trim(),code:$('hc').value.trim(),homework:H.title||'Homework',photos:pics.map(p=>p.split(',')[1])})}),d=await r.json();
+if(d.ok){sent=true;say(`Sent. Your teacher has ${pics.length} photo${pics.length>1?'s':''}.`)}else say({code:'The class code is wrong. Check it and send again.',limit:'Too many uploads today. Send it to your teacher another way.'}[d.error]||'It was not saved. Send it again.')}catch{say("We can't confirm that it arrived. Check your connection, then ask your teacher before you send it again.")}busy=false;$('hb').disabled=false};
+}</script></body></html>
